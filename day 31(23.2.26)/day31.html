@@ -1,0 +1,2022 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>html css js tasks</title>
+
+    <link rel="stylesheet"  href="day31.css">
+</head>
+<body>
+
+<!--task 1-->
+
+<div class="login-box">
+    <h2>Login</h2>
+
+    <form id="loginForm">
+        <input type="text" id="username" placeholder="Enter Username">
+        <div class="error" id="userError">Username is required</div>
+
+        <input type="password" id="password" placeholder="Enter Password">
+        <div class="error" id="passError">Password is required</div>
+
+        <button type="submit">Login</button>
+
+        <div class="success" id="successMsg">Login Successful ✅</div>
+    </form>
+</div>
+
+<script>
+    document.getElementById("loginForm").addEventListener("submit", function(e){
+        e.preventDefault();  // prevent page refresh
+
+        let username = document.getElementById("username").value.trim();
+        let password = document.getElementById("password").value.trim();
+
+        let userError = document.getElementById("userError");
+        let passError = document.getElementById("passError");
+        let successMsg = document.getElementById("successMsg");
+
+        let isValid = true;
+
+        // Username validation
+        if(username === ""){
+            userError.style.display = "block";
+            isValid = false;
+        } else {
+            userError.style.display = "none";
+        }
+
+        // Password validation
+        if(password === ""){
+            passError.style.display = "block";
+            isValid = false;
+        } else {
+            passError.style.display = "none";
+        }
+
+        // If valid
+        if(isValid){
+            successMsg.style.display = "block";
+        } else {
+            successMsg.style.display = "none";
+        }
+    });
+</script>
+
+<!----task 2-->
+
+<button onclick="changeColor()">Change Background</button>
+
+<script>
+    function changeColor() {
+        // Random color generator
+        const colors = ["#f87171", "#60a5fa", "#34d399", "#fbbf24", "#c084fc", "#f472b6"];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        document.body.style.backgroundColor = randomColor;
+    }
+</script>
+
+<!---task 3-->
+<div class="gallery">
+    <img src="https://picsum.photos/id/1015/600/400" alt="Image 1">
+    <img src="https://picsum.photos/id/1025/600/400" alt="Image 2">
+    <img src="https://picsum.photos/id/1035/600/400" alt="Image 3">
+    <img src="https://picsum.photos/id/1045/600/400" alt="Image 4">
+</div>
+
+<!---task 4-->
+ <div class="box">
+    <label>Password</label>
+    <div class="row">
+      <input id="pass" type="password" placeholder="Enter password" /><br><br>
+
+      <button id="toggle" type="button">Show</button>
+    </div>
+  </div>
+
+  <script>
+    const pass = document.getElementById("pass");
+    const toggle = document.getElementById("toggle");
+
+    toggle.addEventListener("click", () => {
+      if (pass.type === "password") {
+        pass.type = "text";
+        toggle.textContent = "Hide";
+      } else {
+        pass.type = "password";
+        toggle.textContent = "Show";
+      }
+    });
+  </script>
+
+<!--task5 -->
+<div class="counter-box">
+    <h2>Counter App</h2>
+    <div class="count" id="count">0</div>
+
+    <button onclick="decrement()">- Decrement</button>
+    <button onclick="increment()">+ Increment</button>
+</div>
+
+<script>
+    let count = 0;
+
+    function increment(){
+        count++;
+        document.getElementById("count").textContent = count;
+    }
+
+    function decrement(){
+        count--;
+        document.getElementById("count").textContent = count;
+    }
+</script>
+
+<!--task 6 -->
+
+
+<div class="navbar">
+    <div class="logo">MyWebsite</div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Services</a>
+        <a href="#">Contact</a>
+    </div>
+</div>
+
+<script>
+    function toggleMenu(){
+        document.getElementById("navLinks").classList.toggle("active");
+    }
+</script>
+
+
+<!---task 7 -->
+
+<div class="calculator">
+    <input type="text" id="display" disabled>
+
+    <div class="buttons">
+        <button onclick="clearDisplay()" class="clear">C</button>
+        <button onclick="deleteLast()">⌫</button>
+        <button onclick="appendValue('/')">/</button>
+        <button onclick="appendValue('*')">*</button>
+
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button onclick="appendValue('-')">-</button>
+
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button onclick="appendValue('+')">+</button>
+
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button onclick="calculate()" class="equal">=</button>
+
+        <button onclick="appendValue('0')">0</button>
+        <button onclick="appendValue('.')">.</button>
+    </div>
+</div>
+
+<script>
+    function appendValue(value){
+        document.getElementById("display").value += value;
+    }
+
+    function clearDisplay(){
+        document.getElementById("display").value = "";
+    }
+
+    function deleteLast(){
+        let current = document.getElementById("display").value;
+        document.getElementById("display").value = current.slice(0, -1);
+    }
+
+    function calculate(){
+        try{
+            let result = eval(document.getElementById("display").value);
+            document.getElementById("display").value = result;
+        } catch{
+            alert("Invalid Expression");
+        }
+    }
+</script>
+
+<!---task 8 -->
+
+<body class="light">
+
+<div class="container">
+    <h1>Dark / Light Mode</h1>
+    <p>Click the button to switch theme</p>
+    <button id="toggleBtn">Switch to Dark</button>
+</div>
+
+<script>
+    const toggleBtn = document.getElementById("toggleBtn");
+    const body = document.body;
+
+    toggleBtn.addEventListener("click", function(){
+        if(body.classList.contains("light")){
+            body.classList.remove("light");
+            body.classList.add("dark");
+            toggleBtn.textContent = "Switch to Light";
+        } else {
+            body.classList.remove("dark");
+            body.classList.add("light");
+            toggleBtn.textContent = "Switch to Dark";
+        }
+    });
+</script>
+
+
+<!---task 9 -->
+
+<div class="box1">
+    <h3>Enter Details</h3>
+
+    <form id="myForm">
+        <input type="text" id="name" placeholder="Enter Name" required>
+        <input type="email" id="email" placeholder="Enter Email" required>
+        <button type="submit">Submit</button>
+    </form>
+
+    <div class="output" id="result"></div>
+</div>
+
+<script>
+    document.getElementById("myForm").addEventListener("submit", function(e){
+        e.preventDefault();
+
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+
+        document.getElementById("result").innerHTML =
+            "<strong>Name:</strong> " + name + "<br>" +
+            "<strong>Email:</strong> " + email;
+    });
+</script>
+
+<!---task 10 -->
+
+
+<div class="hides">
+    <button onclick="toggleText()">Hide / Show</button>
+
+    <p id="para">This is a sample paragraph text.</p>
+</div>
+
+<script>
+    function toggleText(){
+        let para = document.getElementById("para");
+
+        if(para.style.display === "none"){
+            para.style.display = "block";
+        } else {
+            para.style.display = "none";
+        }
+    }
+</script>
+
+
+<!--task 11-->
+
+<body class="t11-body">
+  <h2 class="t11-title">Responsive Card Layout (CSS Grid)</h2>
+
+  <div class="t11-grid">
+    <div class="t11-card">
+      <h3>Card 1</h3>
+      <p>Simple responsive card using CSS Grid.</p>
+      <button class="t11-btn">View</button>
+    </div>
+
+    <div class="t11-card">
+      <h3>Card 2</h3>
+      <p>Auto-fit + minmax used for responsive columns.</p>
+      <button class="t11-btn">View</button>
+    </div>
+
+    <div class="t11-card">
+      <h3>Card 3</h3>
+      <p>Resize the screen. Cards will adjust automatically.</p>
+      <button class="t11-btn">View</button>
+    </div>
+
+    <div class="t11-card">
+      <h3>Card 4</h3>
+      <p>Works in mobile, tablet, desktop.</p>
+      <button class="t11-btn">View</button>
+    </div>
+  </div>
+
+  <!--task 12 -->
+
+<body class="t12-body">
+  <div class="t12-box">
+    <h3>Live Character Counter</h3>
+
+    <textarea id="t12Text" class="t12-textarea" placeholder="Type something..."></textarea>
+    <div class="t12-counter">
+      Characters: <span id="t12Count">0</span>
+    </div>
+  </div>
+
+  <script>
+    const t12Text = document.getElementById("t12Text");
+    const t12Count = document.getElementById("t12Count");
+
+    t12Text.addEventListener("input", function () {
+      t12Count.textContent = t12Text.value.length;
+    });
+  </script>
+
+  <!--task 13 -->
+
+  <body class="t13-body">
+
+  <div class="t13-nav">
+    <ul class="t13-menu">
+      <li><a href="#">Home</a></li>
+
+      <li class="t13-dd">
+        <div class="t13-dd-btn">
+          Services <span>▾</span>
+        </div>
+
+        <div class="t13-dd-content">
+          <a href="#">Web Design</a>
+          <a href="#">Development</a>
+          <a href="#">SEO</a>
+        </div>
+      </li>
+
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+
+  <!---task 14 -->
+
+  <body class="t14-body">
+
+  <button class="t14-open-btn" id="t14Open">Open Modal</button>
+
+  <div class="t14-modal" id="t14Modal">
+    <div class="t14-box">
+      <button class="t14-close" id="t14Close">×</button>
+      <h2 class="t14-title">Modal Title</h2>
+      <p class="t14-text">
+        This is a simple modal popup. Close button click panna close aagum.
+        Overlay area click pannalum close aagum.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const t14Open = document.getElementById("t14Open");
+    const t14Modal = document.getElementById("t14Modal");
+    const t14Close = document.getElementById("t14Close");
+
+    t14Open.addEventListener("click", () => {
+      t14Modal.classList.add("t14-active");
+    });
+
+    t14Close.addEventListener("click", () => {
+      t14Modal.classList.remove("t14-active");
+    });
+
+    // click outside modal box -> close
+    t14Modal.addEventListener("click", (e) => {
+      if (e.target === t14Modal) {
+        t14Modal.classList.remove("t14-active");
+      }
+    });
+  </script>
+
+  <!---task 15-->
+
+
+  <body class="t15-body">
+
+  <div class="t15-slider">
+    <img id="t15Img" class="t15-img" src="" alt="slider" />
+
+    <div class="t15-controls">
+      <button class="t15-btn" id="t15Prev">⟵ Prev</button>
+      <div class="t15-indicator" id="t15Info"></div>
+      <button class="t15-btn" id="t15Next">Next ⟶</button>
+    </div>
+  </div>
+
+  <script>
+    const t15Images = [
+      "https://picsum.photos/id/1015/900/500",
+      "https://picsum.photos/id/1025/900/500",
+      "https://picsum.photos/id/1035/900/500",
+      "https://picsum.photos/id/1045/900/500"
+    ];
+
+    let t15Index = 0;
+    const t15ImgEl = document.getElementById("t15Img");
+    const t15Info = document.getElementById("t15Info");
+
+    function t15Render(){
+      t15ImgEl.src = t15Images[t15Index];
+      t15Info.textContent = `Image ${t15Index + 1} / ${t15Images.length}`;
+    }
+
+    document.getElementById("t15Next").addEventListener("click", () => {
+      t15Index = (t15Index + 1) % t15Images.length;
+      t15Render();
+    });
+
+    document.getElementById("t15Prev").addEventListener("click", () => {
+      t15Index = (t15Index - 1 + t15Images.length) % t15Images.length;
+      t15Render();
+    });
+
+    t15Render();
+  </script>
+
+
+<!---task 16 -->
+
+<body class="t16-body">
+
+  <div class="t16-box">
+    <h3>Email Validation</h3>
+
+    <form id="t16Form">
+      <input class="t16-input" id="t16Email" type="text" placeholder="Enter email" />
+      <button class="t16-btn" type="submit">Submit</button>
+      <div id="t16Msg" class="t16-msg"></div>
+    </form>
+  </div>
+
+  <script>
+    const t16Form = document.getElementById("t16Form");
+    const t16Email = document.getElementById("t16Email");
+    const t16Msg = document.getElementById("t16Msg");
+
+    // simple email regex
+    const t16EmailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    t16Form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const value = t16Email.value.trim();
+
+      if(value === ""){
+        t16Msg.style.display = "block";
+        t16Msg.className = "t16-msg t16-error";
+        t16Msg.textContent = "Email is required!";
+        return;
+      }
+
+      if(!t16EmailRegex.test(value)){
+        t16Msg.style.display = "block";
+        t16Msg.className = "t16-msg t16-error";
+        t16Msg.textContent = "Invalid email format!";
+        return;
+      }
+
+      t16Msg.style.display = "block";
+      t16Msg.className = "t16-msg t16-ok";
+      t16Msg.textContent = "Valid email ✅";
+    });
+  </script>
+
+<!--task 17 -->
+<body class="t17-body">
+
+  <div class="t17-box">
+    <h3>Progress Bar</h3>
+
+    <div class="t17-track">
+      <div class="t17-fill" id="t17Fill"></div>
+    </div>
+
+    <button class="t17-btn" id="t17Btn">Increase</button>
+    <div class="t17-text">Progress: <span id="t17Num">0</span>%</div>
+  </div>
+
+  <script>
+    let t17Progress = 0;
+    const t17Fill = document.getElementById("t17Fill");
+    const t17Num = document.getElementById("t17Num");
+
+    document.getElementById("t17Btn").addEventListener("click", () => {
+      t17Progress += 10;
+      if(t17Progress > 100) t17Progress = 100;
+
+      t17Fill.style.width = t17Progress + "%";
+      t17Num.textContent = t17Progress;
+    });
+  </script>
+
+
+<!---task 18-->
+
+<body class="t18-body">
+
+  <header class="t18-header">
+    <div class="t18-header-inner">
+      <div><b>My Site</b></div>
+      <nav class="t18-links">
+        <a href="#sec1">Section1</a>
+        <a href="#sec2">Section2</a>
+        <a href="#sec3">Section3</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="t18-content">
+    <h2>Scroll Down</h2>
+    <p>Header will stick at the top while scrolling.</p>
+
+    <div class="t18-block" id="sec1">Section 1</div>
+    <div class="t18-block" id="sec2">Section 2</div>
+    <div class="t18-block" id="sec3">Section 3</div>
+  </div>
+
+
+  <!----task 19 -->
+
+<body class="t1920-body">
+  <div class="t1920-box">
+    <h2 class="t1920-title">To-Do List</h2>
+
+    <div class="t1920-row">
+      <input id="t1920Input" class="t1920-input" type="text" placeholder="Enter a task..." />
+      <button id="t1920Add" class="t1920-add">Add</button>
+    </div>
+
+    <ul id="t1920List" class="t1920-list"></ul>
+    <div id="t1920Empty" class="t1920-empty">No tasks yet</div>
+  </div>
+
+  <script>
+    const t1920Input = document.getElementById("t1920Input");
+    const t1920Add = document.getElementById("t1920Add");
+    const t1920List = document.getElementById("t1920List");
+    const t1920Empty = document.getElementById("t1920Empty");
+
+    function t1920UpdateEmpty(){
+      t1920Empty.style.display = t1920List.children.length === 0 ? "block" : "none";
+    }
+
+    function t1920AddTask(){
+      const text = t1920Input.value.trim();
+      if(text === "") return;
+
+      const li = document.createElement("li");
+      li.className = "t1920-item";
+
+      const span = document.createElement("span");
+      span.textContent = text;
+
+      const delBtn = document.createElement("button");
+      delBtn.className = "t1920-del";
+      delBtn.textContent = "Delete";
+      delBtn.addEventListener("click", () => {
+        li.remove();
+        t1920UpdateEmpty();
+      });
+
+      li.appendChild(span);
+      li.appendChild(delBtn);
+      t1920List.appendChild(li);
+
+      t1920Input.value = "";
+      t1920Input.focus();
+      t1920UpdateEmpty();
+    }
+
+    t1920Add.addEventListener("click", t1920AddTask);
+    t1920Input.addEventListener("keydown", (e) => {
+      if(e.key === "Enter") t1920AddTask();
+    });
+
+    t1920UpdateEmpty();
+  </script>
+
+  <!---task 21 -->
+
+<body class="t21-body">
+  <div class="t21-box">
+    <h2 class="t21-title">Live Search Filter</h2>
+    <input id="t21Search" class="t21-search" type="text" placeholder="Search..." />
+
+    <ul id="t21List" class="t21-list">
+      <li class="t21-item">Apple</li>
+      <li class="t21-item">Banana</li>
+      <li class="t21-item">Orange</li>
+      <li class="t21-item">Mango</li>
+      <li class="t21-item">Grapes</li>
+    </ul>
+
+    <div id="t21None" class="t21-muted">No matching items</div>
+  </div>
+
+  <script>
+    const t21Search = document.getElementById("t21Search");
+    const t21Items = Array.from(document.querySelectorAll("#t21List .t21-item"));
+    const t21None = document.getElementById("t21None");
+
+    t21Search.addEventListener("input", () => {
+      const q = t21Search.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      t21Items.forEach(item => {
+        const match = item.textContent.toLowerCase().includes(q);
+        item.style.display = match ? "block" : "none";
+        if(match) visibleCount++;
+      });
+
+      t21None.style.display = visibleCount === 0 ? "block" : "none";
+    });
+  </script>
+
+  <!---task 22 -->
+
+<body class="t22-body">
+
+  <div class="t22-clock">
+    <p class="t22-time" id="t22Time">00:00:00</p>
+    <p class="t22-date" id="t22Date">Loading...</p>
+  </div>
+
+  <script>
+    const t22Time = document.getElementById("t22Time");
+    const t22Date = document.getElementById("t22Date");
+
+    function t22Pad(n){ return String(n).padStart(2, "0"); }
+
+    function t22Update(){
+      const now = new Date();
+      const hh = t22Pad(now.getHours());
+      const mm = t22Pad(now.getMinutes());
+      const ss = t22Pad(now.getSeconds());
+      t22Time.textContent = `${hh}:${mm}:${ss}`;
+
+      t22Date.textContent = now.toDateString();
+    }
+
+    t22Update();
+    setInterval(t22Update, 1000);
+  </script>
+
+  <!---task 23 -->
+
+<body class="t23-body">
+  <div class="t23-box">
+    <h2>Typing Effect</h2>
+    <p class="t23-text"><span id="t23Out"></span><span class="t23-cursor">|</span></p>
+  </div>
+
+  <script>
+    const t23Out = document.getElementById("t23Out");
+    const t23Message = "Welcome! This is a simple typing effect using JavaScript.";
+    let t23I = 0;
+
+    function t23Type(){
+      if(t23I <= t23Message.length){
+        t23Out.textContent = t23Message.slice(0, t23I);
+        t23I++;
+        setTimeout(t23Type, 70);
+      }
+    }
+
+    t23Type();
+  </script>
+
+
+<!----task 24 -->
+
+<body class="t24-body">
+
+  <div class="t24-box">
+    <h2 class="t24-title">Accordion</h2>
+
+    <div class="t24-item">
+      <button class="t24-btn">Section 1 <span>+</span></button>
+      <div class="t24-panel">This is content for section 1.</div>
+    </div>
+
+    <div class="t24-item">
+      <button class="t24-btn">Section 2 <span>+</span></button>
+      <div class="t24-panel">This is content for section 2.</div>
+    </div>
+
+    <div class="t24-item">
+      <button class="t24-btn">Section 3 <span>+</span></button>
+      <div class="t24-panel">This is content for section 3.</div>
+    </div>
+  </div>
+
+  <script>
+    const t24Items = document.querySelectorAll(".t24-item");
+
+    t24Items.forEach(item => {
+      const btn = item.querySelector(".t24-btn");
+      const icon = btn.querySelector("span");
+
+      btn.addEventListener("click", () => {
+        // close others (optional)
+        t24Items.forEach(i => {
+          if(i !== item){
+            i.classList.remove("t24-open");
+            i.querySelector(".t24-btn span").textContent = "+";
+          }
+        });
+
+        item.classList.toggle("t24-open");
+        icon.textContent = item.classList.contains("t24-open") ? "−" : "+";
+      });
+    });
+  </script>
+
+
+<!----task 25 -->
+
+<body class="t25-body">
+  <div class="t25-header"><b>Scroll Down</b> (then button will appear)</div>
+
+  <div class="t25-wrap">
+    <div class="t25-block">Section 1</div>
+    <div class="t25-block">Section 2</div>
+    <div class="t25-block">Section 3</div>
+    <div class="t25-block">Section 4</div>
+  </div>
+
+  <button id="t25Btn" class="t25-topbtn">↑ Top</button>
+
+  <script>
+    const t25Btn = document.getElementById("t25Btn");
+
+    window.addEventListener("scroll", () => {
+      if(window.scrollY > 250){
+        t25Btn.style.display = "block";
+      } else {
+        t25Btn.style.display = "none";
+      }
+    });
+
+    t25Btn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+
+  <!---task 26 -->
+
+<body class="t26-body">
+  <div class="t26-box">
+    <h2 style="margin:0 0 10px;">Rate Us</h2>
+
+    <div class="t26-stars" id="t26Stars">
+      <span class="t26-star" data-val="1">★</span>
+      <span class="t26-star" data-val="2">★</span>
+      <span class="t26-star" data-val="3">★</span>
+      <span class="t26-star" data-val="4">★</span>
+      <span class="t26-star" data-val="5">★</span>
+    </div>
+
+    <div class="t26-text">Selected: <b id="t26Out">0</b> / 5</div>
+  </div>
+
+  <script>
+    const t26Out = document.getElementById("t26Out");
+    const t26Stars = Array.from(document.querySelectorAll(".t26-star"));
+    let t26Rating = 0;
+
+    function t26Paint(val){
+      t26Stars.forEach(star => {
+        const v = Number(star.dataset.val);
+        star.classList.toggle("t26-on", v <= val);
+      });
+    }
+
+    t26Stars.forEach(star => {
+      star.addEventListener("click", () => {
+        t26Rating = Number(star.dataset.val);
+        t26Out.textContent = t26Rating;
+        t26Paint(t26Rating);
+      });
+    });
+  </script>
+
+  <!---task 28 -->
+
+<body class="t27-body">
+  <div class="t27-box">
+    <h2 style="margin:0 0 12px; text-align:center;">Password Strength</h2>
+
+    <div class="t27-inpwrap">
+      <input id="t27Pass" class="t27-input" type="password" placeholder="Enter password" />
+      <button id="t27Toggle" class="t27-toggle" type="button">Show</button>
+    </div>
+
+    <div class="t27-track">
+      <div id="t27Fill" class="t27-fill"></div>
+    </div>
+
+    <div class="t27-msg">Strength: <b id="t27Label">Very Weak</b></div>
+  </div>
+
+  <script>
+    const t27Pass = document.getElementById("t27Pass");
+    const t27Fill = document.getElementById("t27Fill");
+    const t27Label = document.getElementById("t27Label");
+    const t27Toggle = document.getElementById("t27Toggle");
+
+    function t27Score(p){
+      let s = 0;
+      if(p.length >= 6) s++;
+      if(p.length >= 10) s++;
+      if(/[A-Z]/.test(p)) s++;
+      if(/[0-9]/.test(p)) s++;
+      if(/[^A-Za-z0-9]/.test(p)) s++;
+      return s; // 0..5
+    }
+
+    function t27Update(){
+      const p = t27Pass.value;
+      const s = t27Score(p);
+
+      const percent = (s / 5) * 100;
+      t27Fill.style.width = percent + "%";
+
+      // Color without CSS conflicts: set inline
+      if(s <= 1){
+        t27Fill.style.background = "#ef4444";
+        t27Label.textContent = "Very Weak";
+      } else if(s === 2){
+        t27Fill.style.background = "#f59e0b";
+        t27Label.textContent = "Weak";
+      } else if(s === 3){
+        t27Fill.style.background = "#22c55e";
+        t27Label.textContent = "Good";
+      } else {
+        t27Fill.style.background = "#16a34a";
+        t27Label.textContent = "Strong";
+      }
+    }
+
+    t27Pass.addEventListener("input", t27Update);
+
+    t27Toggle.addEventListener("click", () => {
+      if(t27Pass.type === "password"){
+        t27Pass.type = "text";
+        t27Toggle.textContent = "Hide";
+      } else {
+        t27Pass.type = "password";
+        t27Toggle.textContent = "Show";
+      }
+    });
+
+    t27Update();
+  </script>
+
+  <!----task 28 -->
+
+<body class="t28-body">
+  <div class="t28-box">
+    <h2 style="margin:0 0 12px; text-align:center;">Tabs</h2>
+
+    <div class="t28-tabs">
+      <button class="t28-tabbtn t28-active" data-tab="one">Tab 1</button>
+      <button class="t28-tabbtn" data-tab="two">Tab 2</button>
+      <button class="t28-tabbtn" data-tab="three">Tab 3</button>
+    </div>
+
+    <div id="one" class="t28-panel t28-show">This is Tab 1 content.</div>
+    <div id="two" class="t28-panel">This is Tab 2 content.</div>
+    <div id="three" class="t28-panel">This is Tab 3 content.</div>
+  </div>
+
+  <script>
+    const t28Btns = document.querySelectorAll(".t28-tabbtn");
+    const t28Panels = document.querySelectorAll(".t28-panel");
+
+    t28Btns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.tab;
+
+        t28Btns.forEach(b => b.classList.remove("t28-active"));
+        btn.classList.add("t28-active");
+
+        t28Panels.forEach(p => p.classList.remove("t28-show"));
+        document.getElementById(id).classList.add("t28-show");
+      });
+    });
+  </script>
+
+<!----task 29 -->
+
+
+    <body class="t29-body">
+  <h2 class="t29-title">Responsive Pricing Table</h2>
+
+  <div class="t29-grid">
+    <div class="t29-card">
+      <p class="t29-plan">Basic</p>
+      <div class="t29-price">₹199</div>
+      <ul class="t29-list">
+        <li>1 Project</li>
+        <li>Email Support</li>
+        <li>Basic Access</li>
+      </ul>
+      <button class="t29-btn">Choose Basic</button>
+      <span class="t29-note">Good for starters</span>
+    </div>
+
+    <div class="t29-card t29-popular">
+      <p class="t29-plan">Pro (Popular)</p>
+      <div class="t29-price">₹499</div>
+      <ul class="t29-list">
+        <li>10 Projects</li>
+        <li>Priority Support</li>
+        <li>Pro Access</li>
+      </ul>
+      <button class="t29-btn">Choose Pro</button>
+      <span class="t29-note">Best value</span>
+    </div>
+
+    <div class="t29-card">
+      <p class="t29-plan">Premium</p>
+      <div class="t29-price">₹999</div>
+      <ul class="t29-list">
+        <li>Unlimited Projects</li>
+        <li>24/7 Support</li>
+        <li>All Features</li>
+      </ul>
+      <button class="t29-btn">Choose Premium</button>
+      <span class="t29-note">For teams</span>
+    </div>
+  </div>
+
+  <!---task 30 -->
+
+<body class="t30-body">
+  <div class="t30-box">
+    <h2 style="margin:0 0 12px;">Image Preview</h2>
+
+    <input id="t30File" class="t30-input" type="file" accept="image/*" />
+
+    <div class="t30-preview" id="t30Box">
+      <span id="t30Text">Choose an image to preview</span>
+      <img id="t30Img" alt="preview" />
+    </div>
+  </div>
+
+  <script>
+    const t30File = document.getElementById("t30File");
+    const t30Img = document.getElementById("t30Img");
+    const t30Text = document.getElementById("t30Text");
+
+    t30File.addEventListener("change", () => {
+      const file = t30File.files[0];
+      if(!file) return;
+
+      const url = URL.createObjectURL(file);
+      t30Img.src = url;
+      t30Img.style.display = "block";
+      t30Text.style.display = "none";
+    });
+  </script>
+
+  <!---task 31-->
+
+<body class="t31-body">
+  <div class="t31-box">
+    <h2 class="t31-title">BMI Calculator</h2>
+
+    <label class="t31-label">Weight (kg)</label>
+    <input id="t31W" class="t31-input" type="number" step="0.1" placeholder="e.g., 65" />
+
+    <label class="t31-label">Height (cm)</label>
+    <input id="t31H" class="t31-input" type="number" step="0.1" placeholder="e.g., 170" />
+
+    <button id="t31Btn" class="t31-btn">Calculate BMI</button>
+
+    <div id="t31Out" class="t31-result"></div>
+  </div>
+
+  <script>
+    const wEl = document.getElementById("t31W");
+    const hEl = document.getElementById("t31H");
+    const outt = document.getElementById("t31Out");
+
+    function category(bmi){
+      if(bmi < 18.5) return "Underweight";
+      if(bmi < 25) return "Normal";
+      if(bmi < 30) return "Overweight";
+      return "Obese";
+    }
+
+    document.getElementById("t31Btn").addEventListener("click", () => {
+      const w = Number(wEl.value);
+      const hCm = Number(hEl.value);
+
+      if(!w || !hCm || w <= 0 || hCm <= 0){
+        out.style.display = "block";
+        out.innerHTML = "<b style='color:#dc2626'>Please enter valid weight and height.</b>";
+        return;
+      }
+
+      const hM = hCm / 100;
+      const bmi = w / (hM * hM);
+      const bmiRounded = bmi.toFixed(1);
+
+      out.style.display = "block";
+      out.innerHTML =
+        `Your BMI: <b>${bmiRounded}</b><br>` +
+        `Category: <b>${category(bmi)}</b>`;
+    });
+  </script>
+
+  <!---task 32 -->
+
+<body class="t32-body">
+  <div class="t32-box">
+    <h2 style="margin:0 0 6px;">Countdown Timer</h2>
+    <div class="t32-msg">Enter seconds and start</div>
+
+    <input id="t32Sec" class="t32-input" type="number" min="1" placeholder="e.g., 60" />
+
+    <div class="t32-row">
+      <button id="t32Start" class="t32-btn">Start</button>
+      <button id="t32Stop" class="t32-btn t32-btn2">Stop</button>
+      <button id="t32Reset" class="t32-btn">Reset</button>
+    </div>
+
+    <div id="t32Show" class="t32-time">00:00</div>
+  </div>
+
+  <script>
+    const secInput = document.getElementById("t32Sec");
+    const show = document.getElementById("t32Show");
+
+    let timer = null;
+    let remaining = 0;
+    let initial = 0;
+
+    function pad(n){ return String(n).padStart(2, "0"); }
+
+    function render(){
+      const m = Math.floor(remaining / 60);
+      const s = remaining % 60;
+      show.textContent = `${pad(m)}:${pad(s)}`;
+    }
+
+    function stopTimer(){
+      if(timer){
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    document.getElementById("t32Start").addEventListener("click", () => {
+      // if not started yet, read from input
+      if(!timer){
+        if(remaining === 0){
+          const val = Number(secInput.value);
+          if(!val || val <= 0) return;
+          remaining = val;
+          initial = val;
+          render();
+        }
+
+        timer = setInterval(() => {
+          remaining--;
+          render();
+
+          if(remaining <= 0){
+            stopTimer();
+            remaining = 0;
+            render();
+            alert("Time's up!");
+          }
+        }, 1000);
+      }
+    });
+
+    document.getElementById("t32Stop").addEventListener("click", () => {
+      stopTimer();
+    });
+
+    document.getElementById("t32Reset").addEventListener("click", () => {
+      stopTimer();
+      remaining = initial || 0;
+      render();
+    });
+
+    render();
+  </script>
+
+  <!----task 33 -->
+<body class="t33-body">
+
+  <div class="t33-topbar">
+    <b>My Page</b>
+    <button class="t33-openbtn" id="t33Open">☰ Menu</button>
+  </div>
+
+  <div id="t33Overlay" class="t33-overlay"></div>
+
+  <div id="t33Sidebar" class="t33-sidebar">
+    <button id="t33Close" class="t33-closebtn">X</button>
+    <h3 style="margin-top:40px;">Sidebar</h3>
+    <a class="t33-link" href="#">Home</a>
+    <a class="t33-link" href="#">About</a>
+    <a class="t33-link" href="#">Services</a>
+    <a class="t33-link" href="#">Contact</a>
+  </div>
+
+  <div class="t33-main">
+    <h2>Sidebar Open / Close</h2>
+    <p>Click Menu button to open sidebar. Outside click / close button to close.</p>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("t33Sidebar");
+    const overlay = document.getElementById("t33Overlay");
+
+    function openSide(){
+      sidebar.classList.add("t33-open");
+      overlay.classList.add("t33-show");
+    }
+    function closeSide(){
+      sidebar.classList.remove("t33-open");
+      overlay.classList.remove("t33-show");
+    }
+
+    document.getElementById("t33Open").addEventListener("click", openSide);
+    document.getElementById("t33Close").addEventListener("click", closeSide);
+    overlay.addEventListener("click", closeSide);
+  </script>
+
+  <!---task 34 -->
+<body class="t34-body">
+  <div class="t34-box">
+    <h2 style="margin:0 0 12px;">Dynamic Table (Add Rows)</h2>
+
+    <div class="t34-row">
+      <input id="t34Name" class="t34-input" type="text" placeholder="Name" />
+      <input id="t34Age" class="t34-input" type="number" placeholder="Age" />
+      <input id="t34City" class="t34-input" type="text" placeholder="City" />
+      <button id="t34Add" class="t34-btn">Add Row</button>
+    </div>
+
+    <table class="t34-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>City</th>
+        </tr>
+      </thead>
+      <tbody id="t34Body"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const nameEl1 = document.getElementById("t34Name");
+    const ageEl = document.getElementById("t34Age");
+    const cityEl = document.getElementById("t34City");
+    const tbody = document.getElementById("t34Body");
+
+    let coun = 0;
+
+    document.getElementById("t34Add").addEventListener("click", () => {
+      const name = nameEl.value.trim();
+      const age = ageEl.value.trim();
+      const city = cityEl.value.trim();
+
+      if(name === "" || age === "" || city === ""){
+        alert("Fill all fields!");
+        return;
+      }
+
+      count++;
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${count}</td>
+        <td>${name}</td>
+        <td>${age}</td>
+        <td>${city}</td>
+      `;
+
+      tbody.appendChild(tr);
+
+      nameEl.value = "";
+      ageEl.value = "";
+      cityEl.value = "";
+      nameEl.focus();
+    });
+  </script>
+
+  <!--task 35 -->
+
+
+<body class="t35-body">
+
+  <div class="t35-box">
+    <h2 style="margin:0 0 12px; text-align:center;">Save Form to localStorage</h2>
+
+    <label class="t35-label">Name</label>
+    <input id="t35Name" class="t35-input" type="text" placeholder="Enter name" />
+
+    <label class="t35-label">Email</label>
+    <input id="t35Email" class="t35-input" type="text" placeholder="Enter email" />
+
+    <div class="t35-row">
+      <button id="t35Save" class="t35-btn">Save</button>
+      <button id="t35Clear" class="t35-btn t35-btn2">Clear</button>
+    </div>
+
+    <div class="t35-out" id="t35Out">Saved data will show here...</div>
+  </div>
+
+  <script>
+    const KEY = "t35_user_data";
+
+    const nameEl = document.getElementById("t35Name");
+    const emailEl = document.getElementById("t35Email");
+    const out = document.getElementById("t35Out");
+
+    function renderSaved(){
+      const raw = localStorage.getItem(KEY);
+      if(!raw){
+        out.innerHTML = "No saved data.";
+        return;
+      }
+      const data = JSON.parse(raw);
+      out.innerHTML = `<b>Name:</b> ${data.name}<br><b>Email:</b> ${data.email}`;
+    }
+
+    // load saved data into inputs
+    (function init(){
+      const raw = localStorage.getItem(KEY);
+      if(raw){
+        const data = JSON.parse(raw);
+        nameEl.value = data.name || "";
+        emailEl.value = data.email || "";
+      }
+      renderSaved();
+    })();
+
+    document.getElementById("t35Save").addEventListener("click", () => {
+      const name = nameEl.value.trim();
+      const email = emailEl.value.trim();
+
+      if(name === "" || email === ""){
+        alert("Fill all fields!");
+        return;
+      }
+
+      localStorage.setItem(KEY, JSON.stringify({ name, email }));
+      renderSaved();
+      alert("Saved ✅");
+    });
+
+    document.getElementById("t35Clear").addEventListener("click", () => {
+      localStorage.removeItem(KEY);
+      nameEl.value = "";
+      emailEl.value = "";
+      renderSaved();
+    });
+  </script>
+
+  <!--task 36 -->
+
+<body class="t36-body">
+  <div class="t36-box">
+    <h2 class="t36-title">Simple Quiz</h2>
+
+    <form id="t36Form">
+      <div class="t36-q">1) HTML stands for?</div>
+      <label class="t36-opt"><input type="radio" name="q1" value="a"> Hyper Text Markup Language</label>
+      <label class="t36-opt"><input type="radio" name="q1" value="b"> High Text Machine Language</label>
+      <label class="t36-opt"><input type="radio" name="q1" value="c"> Hyper Tool Multi Language</label>
+
+      <div class="t36-q">2) CSS used for?</div>
+      <label class="t36-opt"><input type="radio" name="q2" value="a"> Database</label>
+      <label class="t36-opt"><input type="radio" name="q2" value="b"> Styling Web Pages</label>
+      <label class="t36-opt"><input type="radio" name="q2" value="c"> Server Hosting</label>
+
+      <div class="t36-q">3) JavaScript is mainly used for?</div>
+      <label class="t36-opt"><input type="radio" name="q3" value="a"> Making pages interactive</label>
+      <label class="t36-opt"><input type="radio" name="q3" value="b"> Writing SQL queries</label>
+      <label class="t36-opt"><input type="radio" name="q3" value="c"> Creating folders</label>
+
+      <div class="t36-actions">
+        <button class="t36-btn t36-btn2" type="submit">Submit</button>
+        <button class="t36-btn" type="button" id="t36Reset">Reset</button>
+      </div>
+
+      <div id="t36Out" class="t36-result"></div>
+    </form>
+  </div>
+
+  <script>
+    const answers = { q1: "a", q2: "b", q3: "a" };
+    const out1 = document.getElementById("t36Out");
+    const form = document.getElementById("t36Form");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let score = 0;
+      let total = Object.keys(answers).length;
+
+      for(const q in answers){
+        const chosen = form.querySelector(`input[name="${q}"]:checked`);
+        if(chosen && chosen.value === answers[q]) score++;
+      }
+
+      out1.style.display = "block";
+      out1.innerHTML = `Score: <b>${score}</b> / ${total}<br>Percentage: <b>${Math.round((score/total)*100)}%</b>`;
+    });
+
+    document.getElementById("t36Reset").addEventListener("click", () => {
+      form.reset();
+      out1.style.display = "none";
+      out1.innerHTML = "";
+    });
+  </script>
+
+  <!--task 37 -->
+
+<body class="t37-body">
+
+  <div class="t37-card">
+    <img class="t37-img" src="https://picsum.photos/id/1060/600/400" alt="product" />
+    <div class="t37-content">
+      <h3 class="t37-title">Wireless Headphones</h3>
+      <p class="t37-desc">High quality sound with comfortable ear pads. Perfect for music & calls.</p>
+
+      <div class="t37-row">
+        <div class="t37-price">₹1,999</div>
+        <button class="t37-btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!---task 38 -->
+
+<body class="t38-body">
+  <div class="t38-page">
+    <div class="t38-content">
+      <h2>Page Content</h2>
+      <p>Scroll / resize screen. Footer responsive aagum.</p>
+    </div>
+
+    <footer class="t38-footer">
+      <div class="t38-inner">
+        <div>
+          <b>MyWebsite</b>
+          <div class="t38-links" style="margin-top:8px;">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Services</a>
+            <a href="#">Contact</a>
+          </div>
+        </div>
+
+        <div class="t38-social" aria-label="social">
+          <a class="t38-icon" href="#" title="Facebook">f</a>
+          <a class="t38-icon" href="#" title="Instagram">in</a>
+          <a class="t38-icon" href="#" title="Twitter">x</a>
+          <a class="t38-icon" href="#" title="YouTube">yt</a>
+        </div>
+
+        <div class="t38-copy">© 2026 MyWebsite. All rights reserved.</div>
+      </div>
+    </footer>
+  </div>
+
+  <!--task 39 -->
+
+<body class="t39-body">
+
+  <div class="t39-box">
+    <h2 style="margin:0 0 8px;">Theme Switcher</h2>
+    <p class="t39-note" style="margin:0;">
+      Click a color to change theme.
+    </p>
+
+    <div class="t39-row">
+      <button class="t39-dot" style="background:#111827" data-theme="dark" title="Dark"></button>
+      <button class="t39-dot" style="background:#2563eb" data-theme="blue" title="Blue"></button>
+      <button class="t39-dot" style="background:#16a34a" data-theme="green" title="Green"></button>
+      <button class="t39-dot" style="background:#f59e0b" data-theme="amber" title="Amber"></button>
+      <button class="t39-dot" style="background:#db2777" data-theme="pink" title="Pink"></button>
+    </div>
+
+    <button id="t39Reset" class="t39-btn">Reset</button>
+  </div>
+
+  <script>
+    const themes = {
+      dark:  { bg:"#0f172a", card:"#111827", text:"#ffffff", accent:"#f59e0b" },
+      blue:  { bg:"#eff6ff", card:"#ffffff", text:"#111827", accent:"#2563eb" },
+      green: { bg:"#ecfdf5", card:"#ffffff", text:"#111827", accent:"#16a34a" },
+      amber: { bg:"#fffbeb", card:"#ffffff", text:"#111827", accent:"#f59e0b" },
+      pink:  { bg:"#fff1f2", card:"#ffffff", text:"#111827", accent:"#db2777" }
+    };
+
+    function applyTheme(t){
+      document.documentElement.style.setProperty("--t39-bg", t.bg);
+      document.documentElement.style.setProperty("--t39-card", t.card);
+      document.documentElement.style.setProperty("--t39-text", t.text);
+      document.documentElement.style.setProperty("--t39-accent", t.accent);
+    }
+
+    document.querySelectorAll(".t39-dot").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.theme;
+        applyTheme(themes[key]);
+      });
+    });
+
+    document.getElementById("t39Reset").addEventListener("click", () => {
+      applyTheme({ bg:"#f4f6f9", card:"#ffffff", text:"#111827", accent:"#111827" });
+    });
+  </script>
+
+
+<!--task 40 -->
+
+<body class="t40-body">
+  <div class="t40-box">
+    <h2 style="margin:0 0 10px;">Live Search Suggestions</h2>
+
+    <input id="t40Search" class="t40-input" type="text" placeholder="Type fruit name..." autocomplete="off" />
+
+    <div id="t40List" class="t40-list"></div>
+    <div class="t40-muted">Example: apple, mango, orange...</div>
+  </div>
+
+  <script>
+    const data = [
+      "Apple","Apricot","Avocado","Banana","Blackberry","Blueberry",
+      "Cherry","Coconut","Grapes","Guava","Kiwi","Lemon","Mango",
+      "Orange","Papaya","Peach","Pineapple","Pomegranate","Strawberry","Watermelon"
+    ];
+
+    const input = document.getElementById("t40Search");
+    const list = document.getElementById("t40List");
+
+    function clearList(){
+      list.innerHTML = "";
+      list.style.display = "none";
+    }
+
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      clearList();
+      if(q === "") return;
+
+      const matches = data.filter(item => item.toLowerCase().startsWith(q)).slice(0, 6);
+
+      if(matches.length === 0) return;
+
+      list.style.display = "block";
+      matches.forEach(m => {
+        const div = document.createElement("div");
+        div.className = "t40-item";
+        div.textContent = m;
+
+        div.addEventListener("click", () => {
+          input.value = m;
+          clearList();
+        });
+
+        list.appendChild(div);
+      });
+    });
+
+    // click outside -> close
+    document.addEventListener("click", (e) => {
+      if(!e.target.closest(".t40-box")) clearList();
+    });
+  </script>
+
+  <!---41-->
+
+<body class="t41-body">
+
+  <div class="t41-header">
+    <div><b>Mini Shop</b></div>
+    <div>
+      Cart Items: <span class="t41-badge" id="t41Count">0</span>
+      <button class="t41-clear" id="t41Clear">Clear</button>
+    </div>
+  </div>
+
+  <div class="t41-grid">
+    <div class="t41-card">
+      <img class="t41-img" src="https://picsum.photos/id/1060/700/450" alt="p1">
+      <div class="t41-content">
+        <h3 class="t41-name">Headphones</h3>
+        <p class="t41-desc">Wireless, good bass, comfortable.</p>
+        <div class="t41-row">
+          <div class="t41-price">₹1,999</div>
+          <button class="t41-btn t41Add">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="t41-card">
+      <img class="t41-img" src="https://picsum.photos/id/1080/700/450" alt="p2">
+      <div class="t41-content">
+        <h3 class="t41-name">Smart Watch</h3>
+        <p class="t41-desc">Fitness tracking, notifications.</p>
+        <div class="t41-row">
+          <div class="t41-price">₹2,499</div>
+          <button class="t41-btn t41Add">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="t41-card">
+      <img class="t41-img" src="https://picsum.photos/id/1040/700/450" alt="p3">
+      <div class="t41-content">
+        <h3 class="t41-name">Backpack</h3>
+        <p class="t41-desc">Water resistant, laptop space.</p>
+        <div class="t41-row">
+          <div class="t41-price">₹899</div>
+          <button class="t41-btn t41Add">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let t41CartCount = 0;
+    const t41CountEl = document.getElementById("t41Count");
+
+    function t41Update(){ t41CountEl.textContent = t41CartCount; }
+
+    document.querySelectorAll(".t41Add").forEach(btn => {
+      btn.addEventListener("click", () => {
+        t41CartCount++;
+        t41Update();
+      });
+    });
+
+    document.getElementById("t41Clear").addEventListener("click", () => {
+      t41CartCount = 0;
+      t41Update();
+    });
+
+    t41Update();
+  </script>
+
+  <!--42-->
+
+
+  <body class="t42-body">
+  <div class="t42-box">
+    <h2 style="margin:0 0 10px; text-align:center;">Registration</h2>
+
+    <div class="t42-steps">
+      <div class="t42-dot t42-active" id="t42Dot1">1</div>
+      <div class="t42-dot" id="t42Dot2">2</div>
+      <div class="t42-dot" id="t42Dot3">3</div>
+    </div>
+
+    <form id="t42Form">
+      <div class="t42-panel t42-show" id="t42Step1">
+        <label class="t42-label">Full Name</label>
+        <input class="t42-input" id="t42Name" type="text" placeholder="Enter name">
+        <label class="t42-label">Email</label>
+        <input class="t42-input" id="t42Email" type="text" placeholder="Enter email">
+      </div>
+
+      <div class="t42-panel" id="t42Step2">
+        <label class="t42-label">Phone</label>
+        <input class="t42-input" id="t42Phone" type="text" placeholder="Enter phone">
+        <label class="t42-label">City</label>
+        <input class="t42-input" id="t42City" type="text" placeholder="Enter city">
+      </div>
+
+      <div class="t42-panel" id="t42Step3">
+        <label class="t42-label">Username</label>
+        <input class="t42-input" id="t42User" type="text" placeholder="Enter username">
+        <label class="t42-label">Password</label>
+        <input class="t42-input" id="t42Pass" type="password" placeholder="Enter password">
+      </div>
+
+      <div class="t42-row">
+        <button type="button" class="t42-btn" id="t42Prev">Prev</button>
+        <button type="button" class="t42-btn t42-btn2" id="t42Next">Next</button>
+      </div>
+
+      <div class="t42-msg" id="t42Out"></div>
+    </form>
+  </div>
+
+  <script>
+    let t42Step = 1;
+    const step1 = document.getElementById("t42Step1");
+    const step2 = document.getElementById("t42Step2");
+    const step3 = document.getElementById("t42Step3");
+    const ouut = document.getElementById("t42Out");
+    const nextBtn = document.getElementById("t42Next");
+    const prevBtn = document.getElementById("t42Prev");
+
+    function showStep(n){
+      step1.classList.remove("t42-show");
+      step2.classList.remove("t42-show");
+      step3.classList.remove("t42-show");
+      out.style.display = "none";
+
+      document.getElementById("t42Dot1").classList.toggle("t42-active", n===1);
+      document.getElementById("t42Dot2").classList.toggle("t42-active", n===2);
+      document.getElementById("t42Dot3").classList.toggle("t42-active", n===3);
+
+      if(n===1) step1.classList.add("t42-show");
+      if(n===2) step2.classList.add("t42-show");
+      if(n===3) step3.classList.add("t42-show");
+
+      prevBtn.style.visibility = (n===1) ? "hidden" : "visible";
+      nextBtn.textContent = (n===3) ? "Submit" : "Next";
+    }
+
+    function val(id){ return document.getElementById(id).value.trim(); }
+
+    nextBtn.addEventListener("click", () => {
+      if(t42Step === 1){
+        if(val("t42Name")==="" || val("t42Email")===""){ alert("Fill Name & Email"); return; }
+        t42Step = 2;
+        showStep(t42Step);
+      } else if(t42Step === 2){
+        if(val("t42Phone")==="" || val("t42City")===""){ alert("Fill Phone & City"); return; }
+        t42Step = 3;
+        showStep(t42Step);
+      } else {
+        if(val("t42User")==="" || val("t42Pass")===""){ alert("Fill Username & Password"); return; }
+        out.style.display = "block";
+        out.innerHTML =
+          "<b>Registered ✅</b><br>" +
+          `Name: ${val("t42Name")}<br>` +
+          `Email: ${val("t42Email")}<br>` +
+          `Phone: ${val("t42Phone")}<br>` +
+          `City: ${val("t42City")}<br>` +
+          `Username: ${val("t42User")}`;
+      }
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if(t42Step > 1){
+        t42Step--;
+        showStep(t42Step);
+      }
+    });
+
+    showStep(t42Step);
+  </script>
+
+  <!--43 -->
+
+<body class="t43-body">
+  <div class="t43-wrap">
+    <div class="t43-area">
+      <h3 class="t43-title">Drag Items</h3>
+      <div class="t43-item" draggable="true">Task A</div>
+      <div class="t43-item" draggable="true">Task B</div>
+      <div class="t43-item" draggable="true">Task C</div>
+    </div>
+
+    <div class="t43-area">
+      <h3 class="t43-title">Drop Here</h3>
+      <div id="t43Drop" class="t43-drop">Drop items inside</div>
+    </div>
+  </div>
+
+  <script>
+    let dragged = null;
+
+    document.querySelectorAll(".t43-item").forEach(item => {
+      item.addEventListener("dragstart", () => dragged = item);
+    });
+
+    const drop = document.getElementById("t43Drop");
+
+    drop.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      drop.classList.add("t43-over");
+    });
+
+    drop.addEventListener("dragleave", () => {
+      drop.classList.remove("t43-over");
+    });
+
+    drop.addEventListener("drop", (e) => {
+      e.preventDefault();
+      drop.classList.remove("t43-over");
+      if(dragged){
+        drop.textContent = "";
+        drop.appendChild(dragged);
+        dragged = null;
+      }
+    });
+  </script>
+
+  <!--45-->
+
+
+<body class="t45-body">
+  <div class="t45-box">
+    <h2 style="margin:0;">Stopwatch</h2>
+    <div class="t45-time" id="t45Time">00:00:00</div>
+
+    <div class="t45-row">
+      <button class="t45-btn t45-start" id="t45Start">Start</button>
+      <button class="t45-btn t45-pause" id="t45Pause">Pause</button>
+      <button class="t45-btn t45-reset" id="t45Reset">Reset</button>
+    </div>
+  </div>
+
+  <script>
+    let t45Ms = 0;
+    let t45Timer = null;
+
+    function pad(n){ return String(n).padStart(2, "0"); }
+
+    function render(){
+      const totalSeconds = Math.floor(t45Ms / 1000);
+      const hh = Math.floor(totalSeconds / 3600);
+      const mm = Math.floor((totalSeconds % 3600) / 60);
+      const ss = totalSeconds % 60;
+      document.getElementById("t45Time").textContent = `${pad(hh)}:${pad(mm)}:${pad(ss)}`;
+    }
+
+    function start(){
+      if(t45Timer) return;
+      t45Timer = setInterval(() => {
+        t45Ms += 1000;
+        render();
+      }, 1000);
+    }
+
+    function pause(){
+      if(t45Timer){
+        clearInterval(t45Timer);
+        t45Timer = null;
+      }
+    }
+
+    function reset(){
+      pause();
+      t45Ms = 0;
+      render();
+    }
+
+    document.getElementById("t45Start").addEventListener("click", start);
+    document.getElementById("t45Pause").addEventListener("click", pause);
+    document.getElementById("t45Reset").addEventListener("click", reset);
+
+    render();
+  </script>
+
+  <!-- 46-->
+
+<body class="t46-body">
+  <div class="t46-wrap">
+    <h2 class="t46-title">Filterable Gallery</h2>
+
+    <div class="t46-btns">
+      <button class="t46-btn t46-active" data-filter="all">All</button>
+      <button class="t46-btn" data-filter="nature">Nature</button>
+      <button class="t46-btn" data-filter="city">City</button>
+      <button class="t46-btn" data-filter="animals">Animals</button>
+    </div>
+
+    <div class="t46-grid" id="t46Grid">
+      <div class="t46-card" data-cat="nature">
+        <img class="t46-img" src="https://picsum.photos/id/1015/800/500" alt="">
+        <div class="t46-cap">Nature 1</div>
+      </div>
+
+      <div class="t46-card" data-cat="city">
+        <img class="t46-img" src="https://picsum.photos/id/1011/800/500" alt="">
+        <div class="t46-cap">City 1</div>
+      </div>
+
+      <div class="t46-card" data-cat="animals">
+        <img class="t46-img" src="https://picsum.photos/id/1025/800/500" alt="">
+        <div class="t46-cap">Animals 1</div>
+      </div>
+
+      <div class="t46-card" data-cat="nature">
+        <img class="t46-img" src="https://picsum.photos/id/1039/800/500" alt="">
+        <div class="t46-cap">Nature 2</div>
+      </div>
+
+      <div class="t46-card" data-cat="city">
+        <img class="t46-img" src="https://picsum.photos/id/1003/800/500" alt="">
+        <div class="t46-cap">City 2</div>
+      </div>
+
+      <div class="t46-card" data-cat="animals">
+        <img class="t46-img" src="https://picsum.photos/id/237/800/500" alt="">
+        <div class="t46-cap">Animals 2</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const t46Btns = document.querySelectorAll(".t46-btn");
+    const t46Cards = document.querySelectorAll(".t46-card");
+
+    t46Btns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        t46Btns.forEach(b => b.classList.remove("t46-active"));
+        btn.classList.add("t46-active");
+
+        const filter = btn.dataset.filter;
+
+        t46Cards.forEach(card => {
+          const cat = card.dataset.cat;
+          card.style.display = (filter === "all" || cat === filter) ? "block" : "none";
+        });
+      });
+    });
+  </script>
+
+  <!---48-->
+
+<body class="t48-body">
+  <div class="t48-layout">
+    <aside class="t48-side">
+      <div class="t48-brand">Dashboard</div>
+      <a class="t48-link" href="#">Home</a>
+      <a class="t48-link" href="#">Reports</a>
+      <a class="t48-link" href="#">Users</a>
+      <a class="t48-link" href="#">Settings</a>
+    </aside>
+
+    <main class="t48-main">
+      <div class="t48-top">
+        <b>Welcome, User</b>
+        <span style="color:#6b7280;">Today overview</span>
+      </div>
+
+      <div class="t48-cards">
+        <div class="t48-card"><h3>Sales</h3><p>₹25,000</p></div>
+        <div class="t48-card"><h3>Orders</h3><p>120</p></div>
+        <div class="t48-card"><h3>Users</h3><p>580</p></div>
+        <div class="t48-card"><h3>Tickets</h3><p>7</p></div>
+      </div>
+    </main>
+  </div>
+
+  <!--49-->
+<body class="t49-body">
+  <div class="t49-box">
+    <h2 style="margin:0 0 10px; text-align:center;">Validation Form</h2>
+
+    <form id="t49Form">
+      <label class="t49-label">Name</label>
+      <input id="t49Name" class="t49-input" type="text" placeholder="Enter name">
+      <div id="t49NameErr" class="t49-err">Name is required</div>
+
+      <label class="t49-label">Email</label>
+      <input id="t49Email" class="t49-input" type="text" placeholder="Enter email">
+      <div id="t49EmailErr" class="t49-err">Enter valid email</div>
+
+      <label class="t49-label">Password (min 6 chars)</label>
+      <input id="t49Pass" class="t49-input" type="password" placeholder="Enter password">
+      <div id="t49PassErr" class="t49-err">Password must be at least 6 characters</div>
+
+      <button class="t49-btn" type="submit">Submit</button>
+      <div id="t49Ok" class="t49-ok">Form submitted ✅ (validation passed)</div>
+    </form>
+  </div>
+
+  <script>
+    const formm = document.getElementById("t49Form");
+    const nameeEl = document.getElementById("t49Name");
+    const emaiilEl = document.getElementById("t49Email");
+    const passEl = document.getElementById("t49Pass");
+
+    const nameErr = document.getElementById("t49NameErr");
+    const emailErr = document.getElementById("t49EmailErr");
+    const passErr = document.getElementById("t49PassErr");
+    const ok = document.getElementById("t49Ok");
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault(); // prevent submit by default
+      ok.style.display = "none";
+
+      let valid = true;
+
+      if(nameeEl.value.trim() === ""){
+        nameeErr.style.display = "block"; valid = false;
+      } else nameeErr.style.display = "none";
+
+      if(!emailRegex.test(emailEl.value.trim())){
+        emaiilErr.style.display = "block"; valid = false;
+      } else emaiilErr.style.display = "none";
+
+      if(passEl.value.trim().length < 6){
+        passErr.style.display = "block"; valid = false;
+      } else passErr.style.display = "none";
+
+      if(valid){
+        ok.style.display = "block";
+        // If real submit needed, you can remove preventDefault or send via fetch
+      }
+    });
+  </script>
+
+  <!---50-->
+
+
+<body class="t50-body">
+  <div class="t50-box">
+    <h2 class="t50-title">Pagination List</h2>
+
+    <ul id="t50List" class="t50-list"></ul>
+
+    <div class="t50-pager" id="t50Pager"></div>
+  </div>
+
+  <script>
+    // sample data
+    const items = Array.from({length: 32}, (_, i) => `List Item ${i+1}`);
+    const perPage = 5;
+    let page = 1;
+
+    const listEl = document.getElementById("t50List");
+    const pagerEl = document.getElementById("t50Pager");
+
+    function render(){
+      // list
+      listEl.innerHTML = "";
+      const start = (page - 1) * perPage;
+      const end = start + perPage;
+      items.slice(start, end).forEach(text => {
+        const li = document.createElement("li");
+        li.className = "t50-item";
+        li.textContent = text;
+        listEl.appendChild(li);
+      });
+
+      // pager
+      pagerEl.innerHTML = "";
+      const totalPages = Math.ceil(items.length / perPage);
+
+      const prev = document.createElement("button");
+      prev.className = "t50-btn t50-nav";
+      prev.textContent = "Prev";
+      prev.disabled = page === 1;
+      prev.addEventListener("click", () => { page--; render(); });
+      pagerEl.appendChild(prev);
+
+      for(let i=1; i<=totalPages; i++){
+        const b = document.createElement("button");
+        b.className = "t50-btn" + (i === page ? " t50-active" : "");
+        b.textContent = i;
+        b.addEventListener("click", () => { page = i; render(); });
+        pagerEl.appendChild(b);
+      }
+
+      const next = document.createElement("button");
+      next.className = "t50-btn t50-nav";
+      next.textContent = "Next";
+      next.disabled = page === totalPages;
+      next.addEventListener("click", () => { page++; render(); });
+      pagerEl.appendChild(next);
+    }
+
+    render();
+  </script>
+
+  
+
+
+
+
+
+
+</body>
+</html>
